@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Happy Birthday Joshi ji 🎂</title>
+<meta name="claude:search" content="A cute personal birthday page for a best friend celebrating 3 years of friendship. Home with cheers message and clickable nicknames that reveal messages, a photo memories gallery, a love letter that opens like an envelope, and a heart-catching mini game. Pink and playful.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;600&display=swap">
+<style>
+:root{--bg:#fff0f6;--card:#ffffff;--text:#4a1d3a;--pink:#ff4d8d;--soft:#ffc2dc;--accent:#7c4dff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#22101c;--card:#341a2b;--text:#ffe3f0;--pink:#ff6fa5;--soft:#5a2a45;--accent:#b39dff}}
+:root[data-theme="dark"]{--bg:#22101c;--card:#341a2b;--text:#ffe3f0;--pink:#ff6fa5;--soft:#5a2a45;--accent:#b39dff}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Poppins,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;background:var(--bg)}
+nav a{padding:8px 16px;border-radius:99px;background:var(--card);color:var(--text);text-decoration:none;font-weight:600;font-size:14px;border:2px solid var(--soft)}
+nav a.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+section{display:none;max-width:900px;margin:0 auto;padding:20px 16px 60px;animation:in .5s}
+section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2{font-family:Pacifico,cursive;font-weight:400;color:var(--pink);margin:0}
+.hero{text-align:center;padding:24px 0}
+.cheers{font-size:clamp(22px,6vw,34px);font-weight:600;margin:0}
+.sub{font-size:18px;margin:10px 0 18px}
+.hero h1{font-size:clamp(40px,11vw,76px);line-height:1.15;margin:6px 0 20px}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.chip{background:var(--card);border:2px dashed var(--pink);border-radius:20px;padding:10px 18px;font:600 16px Poppins,sans-serif;color:var(--text);cursor:pointer;transform:rotate(-3deg);transition:.2s}
+.chip:nth-child(even){transform:rotate(3deg)}
+.chip:hover,.chip.on{background:var(--pink);color:#fff;transform:scale(1.08)}
+.msg{min-height:90px;max-width:520px;margin:6px auto 0;background:var(--card);border-left:6px solid var(--accent);border-radius:14px;padding:16px 18px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.1)}
+.msg.pop{animation:in .4s}
+.badge{width:150px;height:150px;border-radius:50%;margin:26px auto 14px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(255,77,141,.4);animation:beat 1.6s infinite}
+.badge b{font-size:52px;line-height:1}
+@keyframes beat{50%{transform:scale(1.07)}}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;background:var(--pink);color:#fff;padding:12px 22px;border-radius:99px;font:600 15px Poppins,sans-serif;cursor:pointer;text-decoration:none}
+.btn.alt{background:var(--accent)}
+.fl{position:fixed;bottom:-30px;font-size:22px;pointer-events:none;animation:up 6s linear forwards;z-index:1}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
+.ph{background:var(--card);padding:10px;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,.12);transform:rotate(-2deg);cursor:pointer;transition:.2s}
+.ph:nth-child(even){transform:rotate(2deg)}
+.ph:hover{transform:scale(1.04)}
+.ph img{width:100%;display:block;border-radius:8px}.grid{align-items:start}.img{aspect-ratio:1;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:64px;background-size:cover;background-position:center;position:relative}
+.img small{position:absolute;bottom:6px;font:600 11px Poppins;color:#fff;background:rgba(0,0,0,.35);padding:3px 8px;border-radius:9px}
+.note{text-align:center;opacity:.8;font-size:14px}
+.env{text-align:center;margin:30px 0}
+.env button{font-size:90px;background:none;border:0;cursor:pointer;animation:beat 1.6s infinite}
+.letter{display:none;background:var(--card);border-radius:14px;padding:26px 22px;box-shadow:0 10px 30px rgba(0,0,0,.15);line-height:1.8;border-left:6px solid var(--pink)}
+.letter.on{display:block;animation:in .7s}
+.letter h2{font-size:30px;margin-bottom:10px}
+.sign{text-align:right;font-family:Pacifico,cursive;color:var(--pink);font-size:22px}
+.arena{position:relative;height:340px;background:var(--card);border:3px solid var(--soft);border-radius:18px;overflow:hidden;touch-action:manipulation}
+.arena span{position:absolute;bottom:-50px;font-size:40px;cursor:pointer;user-select:none;animation:up 3.4s linear forwards}
+.hud{display:flex;justify-content:space-between;font-weight:600;margin:14px 4px}
+.over{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:20px;background:var(--card);z-index:3}
+.over h2{font-size:30px}
+</style>
+</head>
+<body>
+<nav id="nav">
+<a href="#home" data-v="home">🏠 Home</a><a href="#memories" data-v="memories">📸 Memories</a><a href="#letter" data-v="letter">💌 Letter</a><a href="#game" data-v="game">🎮 Game</a>
+</nav>
+
+<section id="home">
+<div class="hero">
+<p class="cheers">Cheers to 3 years of friendship 🥂</p>
+<p class="sub">Celebrating one of my favourite humans ✨</p>
+<h1>Happy Birthday Joshi ji 🎂</h1>
+<p class="note">Tap on your nicknames 👇</p>
+<div class="chips">
+<button class="chip" data-m="Duniya ke liye bhale hi tu kitna bhi mature aur samajhdaar ho, par mere liye toh hamesha ek chhota sa cute sa Betu hi rahega! ❤️😂">Betu 🐣</button>
+<button class="chip" data-m="Dhor, kitna bhi serious topic kyun na ho, teri unwanted activities dekhkar mujhe hansi aa hi jaati hai. Aur dil se bas ek hi awaaz nikalti hai – Dhor, pagal hai kya tu! 😂❤️">Dhor 🙈</button>
+<button class="chip" data-m="Beti, tu mere liye hamesha meri chhoti si beti rahegi, jise main sabse bachaungi! 👧❤️">Beti 👧</button>
+<button class="chip" data-m="Tera face dekhkar aisa mann karta hai ki zor se tere gaal kheench loon aur phir ek pyaari si pappi de doon. Mera cutie! ❤️😂">Cutiee 🍭</button>
+</div>
+<div class="msg" id="msg">Click a nickname to see a message 💕</div>
+<div class="badge"><b>🤝</b><span>Param Mitra</span></div>
+<div class="btns"><a class="btn" href="#memories">See Memories 📸</a><a class="btn alt" href="#letter">Open Letter 💌</a><a class="btn" href="#game">Play Game 🎮</a></div>
+</div>
+</section>
+
+<section id="memories">
+<h2>Our Memories 📸</h2>
+<p class="note">Tap any photo to change it 💕</p>
+<div class="grid" id="grid"></div>
+</section>
+
+<section id="letter">
+<h2>A letter for you 💌</h2>
+<div class="env" id="env"><button id="open" aria-label="Open letter">💌</button><p class="note">Tap to open your letter</p></div>
+<div class="letter" id="lt">
+<h2>Happy Birthday to one of my favourite persons! ❤️</h2>
+<p>Maine kabhi expect nahi kiya tha ki mujhe apni life mein tujh jaisa dost milega. Jaise Taarak Mehta mein Mehta sahab apne Param Mitra hone ki responsibility puri karte hain, usse bhi kai zyada achhe se tu apna role play karta hai.</p>
+<p>Pata nahi kyun, par tere paas baithkar ya tujhse baat karke dil ko sukoon milta hai. Lagta hai bhale hi tu kuch na kahe, bas paas mein baith jaaye ya call par rahe, toh mind automatically relax ho jaata hai.</p>
+<p>Tu meri therapy hai! Main jitni bhi pareshan ho jaun, kitni bhi tension aa jaaye, mere mind mein kitne bhi races chal rahe hon, tujhse baat karke woh automatically solve ho jaate hain.</p>
+<p>Tujhe pareshan karna aur tujhse baat-baat par kisi aur ke naam se chidhana mujhe itna sukoon deta hai, main bata nahi sakti.</p>
+<p>11th mein main tujhse door ho jaati thi, taaki tu kabhi mera dost bane hi na. Reason tujhe bhi pata hai. Par ab samajh aaya ki Thank God, aapne meri na sunkar iss dhor ko meri life ka part bana diya. ❤️</p>
+<p>Bhagwan kare tu aise hi mera Param Mitra bana rahe. Koi 3rd person hamare beech aakar hamari friendship kharab na kare. Aise hi apni dosti private rahe, kisi ko kuch pata na chale.</p>
+<p>Aur agar tujhe life mein kabhi bhi kisi cheez ki problem ho, toh tu mujhse bina kisi hesitation ke share kar sakta hai. Main try karungi ki jaise tu meri help karta hai, main bhi teri kar sakun.</p>
+<p>Main chahti hoon ki teri life ka woh part banun, jab tera mood off ho, tujhe gussa aa raha ho, tujhse kuch achha na lag raha ho, toh tu bina kuch soche mujhe yaad kare. Tujhe kabhi ye na lage ki apni pareshani share karne ke liye tere paas koi nahi ha bhale tu mujhe apni khushi me yaad mt kar but dukh me jarur yaad karna. Main chahti hoon ki jaise tu mere liye hai, waise hi main bhi tere liye rahun. ❤️</p>
+<p>Happy Birthday once again, Betu Dhor! ❤️🫂</p>
+<p>Tu un logon mein se hai jinko main kabhi apni life se nahi hatana chahti. Bas aise hi rehna, mere Param Mitra! ❤️</p>
+</div>
+</section>
+
+<section id="game">
+<h2>Heart Catcher 💖</h2>
+<p class="note">Catch as many hearts as you can in 20 seconds! 💖 = 1 point, 🌟 = 3 points</p>
+<div class="hud"><span>Score: <b id="sc">0</b></span><span>Time: <b id="tm">20</b>s</span></div>
+<div class="arena" id="arena">
+<div class="over" id="over"><h2 id="ot">Ready, Joshi ji?</h2><p id="om">Catch the hearts and unlock a birthday surprise 🎁</p><button class="btn" id="go">Start 🎮</button></div>
+</div>
+</section>
+
+<script>
+(function(){
+var views=['home','memories','letter','game'];
+function show(){
+var h=(location.hash||'#home').slice(1);if(views.indexOf(h)<0)h='home';
+views.forEach(function(v){document.getElementById(v).classList.toggle('on',v===h)});
+document.querySelectorAll('#nav a').forEach(function(a){a.classList.toggle('on',a.dataset.v===h)});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+
+var chips=document.querySelectorAll('.chip'),msg=document.getElementById('msg');
+chips.forEach(function(c){c.addEventListener('click',function(){
+chips.forEach(function(x){x.classList.remove('on')});c.classList.add('on');
+msg.textContent=c.dataset.m;msg.classList.remove('pop');void msg.offsetWidth;msg.classList.add('pop');
+});});
+
+setInterval(function(){
+if(!document.getElementById('home').classList.contains('on'))return;
+var f=document.createElement('div');f.className='fl';f.textContent=['💖','💕','✨','🌸','🎀','🎈'][Math.floor(Math.random()*6)];
+f.style.left=Math.random()*95+'vw';document.body.appendChild(f);setTimeout(function(){f.remove()},6000);
+},500);
+
+var photos=["photo1.jpg", "photo2.jpg", "photo3.jpg", "photo4.jpg", "photo5.jpg", "photo6.jpg"];
+var grid=document.getElementById('grid');
+photos.forEach(function(src){
+var d=document.createElement('div');d.className='ph';
+var im=document.createElement('img');im.src=src;im.alt='Our memory';d.appendChild(im);
+var inp=document.createElement('input');inp.type='file';inp.accept='image/*';inp.hidden=true;d.appendChild(inp);
+d.addEventListener('click',function(){inp.click()});
+inp.addEventListener('change',function(){
+var f=inp.files[0];if(!f)return;var r=new FileReader();
+r.onload=function(){im.src=r.result;};
+r.readAsDataURL(f);
+});
+grid.appendChild(d);
+});
+
+document.getElementById('open').addEventListener('click',function(){
+document.getElementById('env').style.display='none';document.getElementById('lt').classList.add('on');
+});
+
+var score=0,time=20,t1,t2,arena=document.getElementById('arena'),over=document.getElementById('over');
+function spawn(){
+var s=document.createElement('span'),star=Math.random()<0.15;
+s.textContent=star?'🌟':'💖';s.style.left=Math.random()*85+'%';
+s.style.animationDuration=(2.4+Math.random()*1.6)+'s';
+s.addEventListener('pointerdown',function(){score+=star?3:1;document.getElementById('sc').textContent=score;s.remove()});
+arena.appendChild(s);setTimeout(function(){s.remove()},4200);
+}
+function end(){
+clearInterval(t1);clearInterval(t2);
+document.getElementById('ot').textContent='Score: '+score+' 🎉';
+document.getElementById('om').innerHTML=(score>=20?'Wow, you are a champion! 🏆':'Nicely played! 💕')+'<br><br>🎁 <b>Birthday surprise:</b> You are the best best friend in the world. Happy Birthday, my Cutiee. Love you 3000! 🫶';
+document.getElementById('go').textContent='Play again 🔁';
+over.style.display='flex';
+}
+document.getElementById('go').addEventListener('click',function(){
+score=0;time=20;document.getElementById('sc').textContent=0;document.getElementById('tm').textContent=20;
+over.style.display='none';
+t1=setInterval(spawn,450);
+t2=setInterval(function(){time--;document.getElementById('tm').textContent=time;if(time<=0)end()},1000);
+});
+})();
+</script>
+</body>
+</html>
